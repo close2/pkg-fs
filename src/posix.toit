@@ -77,7 +77,7 @@ The result is cleaned by $clean before being returned.
 Deprecated. Use $(to-relative path --base) instead.
 */
 to-relative path/string base/string -> string:
-  return to-relative_ path --base=base
+  return to-relative path --base=base
 
 /**
 Computes the relative path of $path with respect to $base.
@@ -85,7 +85,11 @@ Computes the relative path of $path with respect to $base.
 The result is cleaned by $clean before being returned.
 */
 to-relative path/string --base/string -> string:
-  return to-relative_ path --base=base
+  return to-relative_ path
+      --base=base
+      --to-absolute=: to-absolute it
+      --split=: split it
+      --join=: join it
 
 volume-name-size_ path/string -> int:
   return 0
